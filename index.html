@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>বাংলাদেশ জমির হিসাব ক্যালকুলেটর</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family: Arial, sans-serif;
+    background:#eef2f3;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.box{
+    width:100%;
+    max-width:360px;
+    background:#fff;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:15px;
+    color:#222;
+}
+
+p{
+    font-size:13px;
+    text-align:center;
+    color:#555;
+}
+
+label{
+    font-size:14px;
+    margin-top:10px;
+    display:block;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    font-size:15px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:100%;
+    margin-top:15px;
+    padding:12px;
+    font-size:16px;
+    border:none;
+    border-radius:10px;
+    background:#2e7d32;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1b5e20;
+}
+
+.result{
+    margin-top:15px;
+    padding:12px;
+    background:#f5f5f5;
+    border-radius:10px;
+    font-size:14px;
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>জমির হিসাব ক্যালকুলেটর</h2>
+    <p>বাংলাদেশ (ভাই ২ অংশ, বোন ১ অংশ)</p>
+
+    <label>মোট জমি (শতকে)</label>
+    <input type="number" id="land" placeholder="যেমন: 120">
+
+    <label>ভাইয়ের সংখ্যা</label>
+    <input type="number" id="brother" placeholder="যেমন: 3">
+
+    <label>বোনের সংখ্যা</label>
+    <input type="number" id="sister" placeholder="যেমন: 2">
+
+    <button onclick="calc()">হিসাব দেখাও</button>
+
+    <div class="result" id="output"></div>
+</div>
+
+<script>
+function calc(){
+    let land = parseFloat(document.getElementById("land").value);
+    let brother = parseInt(document.getElementById("brother").value);
+    let sister = parseInt(document.getElementById("sister").value);
+
+    if(isNaN(land) || isNaN(brother) || isNaN(sister)){
+        alert("সব ঘর পূরণ করুন");
+        return;
+    }
+
+    let totalParts = (brother * 2) + (sister * 1);
+
+    if(totalParts === 0){
+        alert("ভাই বা বোনের সংখ্যা দিন");
+        return;
+    }
+
+    let perPart = land / totalParts;
+    let brotherLand = perPart * 2;
+    let sisterLand = perPart * 1;
+
+    let out = document.getElementById("output");
+    out.style.display = "block";
+    out.innerHTML = `
+        মোট জমি: <b>${land} শতক</b><br><br>
+        প্রতি ভাই পাবে: <b>${brotherLand.toFixed(2)} শতক</b><br>
+        প্রতি বোন পাবে: <b>${sisterLand.toFixed(2)} শতক</b>
+    `;
+}
+</script>
+
+</body>
+</html>
